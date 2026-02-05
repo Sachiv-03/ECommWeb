@@ -3,9 +3,15 @@ const mongoose = require('mongoose');
 const productSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
-    price: { type: Number, required: true, min: 0 },
-    image: { type: String, default: '' },
     description: { type: String, default: '' },
+    price: { type: Number, required: true, min: 0 },
+    oldPrice: { type: Number },
+    category: { type: String, required: true, index: true },
+    image: { type: String, default: '' },
+    rating: { type: Number, default: 0 },
+    reviewsCount: { type: Number, default: 0 },
+    stock: { type: Number, default: 0 },
+    featured: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

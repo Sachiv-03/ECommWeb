@@ -16,6 +16,8 @@ app.use(express.json());
 app.use('/api/users', userRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/payments', require('./routes/paymentRoutes'));
+
 
 // Health check
 app.get('/', (req, res) => {
@@ -30,10 +32,14 @@ app.use((req, res) => {
 // Global error handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  const status = err.status ?? (err.name === 'ValidationError' ? 400 : 500);
-  const message = err.name === 'ValidationError'
-    ? Object.values(err.errors).map((e) => e.message).join('; ')
-    : (err.message || 'Internal server error');
+  let status = err.status ?? (err.name === 'ValidationError' ? 400 : 500);
+  let message = err.message || 'Internal server error';
+  if (err.name === 'ValidationError') {
+    message = Object.values(err.errors).map((e) => e.message).join('; ');
+  } else if (err.code === 11000) {
+    status = 400;
+    message = 'Email already registered';
+  }
   res.status(status).json({ error: message });
 });
 

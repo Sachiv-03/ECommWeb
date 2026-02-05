@@ -8,9 +8,10 @@ import { getReviewSummary } from '../services/geminiService';
 interface ProductDetailProps {
   product: Product;
   onBack: () => void;
+  onNavigate: (page: string) => void;
 }
 
-const ProductDetail: React.FC<ProductDetailProps> = ({ product, onBack }) => {
+const ProductDetail: React.FC<ProductDetailProps> = ({ product, onBack, onNavigate }) => {
   const { addToCart } = useStore();
   const [activeTab, setActiveTab] = useState<'desc' | 'reviews'>('desc');
   const [aiSummary, setAiSummary] = useState<string>('Loading AI summary...');
@@ -20,6 +21,11 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onBack }) => {
     { id: '2', userName: 'Sarah M.', rating: 4, comment: 'Great product, but delivery took a bit longer than expected.', date: '1 week ago' },
     { id: '3', userName: 'Chris P.', rating: 5, comment: 'Fantastic value for money. Highly recommend.', date: '2 weeks ago' },
   ];
+
+  const handleBuyNow = () => {
+    addToCart(product);
+    onNavigate('checkout');
+  };
 
   useEffect(() => {
     const fetchSummary = async () => {
@@ -31,7 +37,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onBack }) => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 pb-20">
-      <button 
+      <button
         onClick={onBack}
         className="mb-6 flex items-center text-gray-500 hover:text-indigo-600 font-medium transition-colors"
       >
@@ -43,9 +49,9 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onBack }) => {
           {/* Image Section */}
           <div className="p-8 bg-gray-50 flex items-center justify-center">
             <div className="relative w-full aspect-square max-w-lg rounded-2xl overflow-hidden shadow-lg bg-white">
-              <img 
-                src={product.image} 
-                alt={product.name} 
+              <img
+                src={product.image}
+                alt={product.name}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -70,9 +76,9 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onBack }) => {
 
             <div className="space-y-1">
               <div className="flex items-baseline space-x-3">
-                <span className="text-4xl font-bold text-indigo-600">${product.price.toFixed(2)}</span>
+                <span className="text-4xl font-bold text-indigo-600">₹{product.price.toFixed(2)}</span>
                 {product.oldPrice && (
-                  <span className="text-xl text-gray-400 line-through">${product.oldPrice.toFixed(2)}</span>
+                  <span className="text-xl text-gray-400 line-through">₹{product.oldPrice.toFixed(2)}</span>
                 )}
               </div>
               <p className="text-green-600 font-medium text-sm">In stock - available for immediate dispatch</p>
@@ -90,13 +96,16 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onBack }) => {
             </div>
 
             <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
-              <button 
+              <button
                 onClick={() => addToCart(product)}
                 className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-bold text-lg flex items-center justify-center transition-all shadow-lg hover:shadow-xl active:scale-95"
               >
                 <ShoppingCart className="mr-2" size={20} /> Add to Cart
               </button>
-              <button className="flex-1 bg-gray-900 hover:bg-black text-white py-4 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-xl active:scale-95">
+              <button
+                onClick={handleBuyNow}
+                className="flex-1 bg-gray-900 hover:bg-black text-white py-4 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-xl active:scale-95"
+              >
                 Buy Now
               </button>
             </div>
@@ -127,13 +136,13 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onBack }) => {
         {/* Tabs for description and reviews */}
         <div className="border-t border-gray-100">
           <div className="flex border-b border-gray-100">
-            <button 
+            <button
               className={`px-8 py-4 font-bold text-sm border-b-2 transition-all ${activeTab === 'desc' ? 'border-indigo-600 text-indigo-600 bg-indigo-50/30' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
               onClick={() => setActiveTab('desc')}
             >
               Description
             </button>
-            <button 
+            <button
               className={`px-8 py-4 font-bold text-sm border-b-2 transition-all ${activeTab === 'reviews' ? 'border-indigo-600 text-indigo-600 bg-indigo-50/30' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
               onClick={() => setActiveTab('reviews')}
             >
@@ -147,9 +156,9 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ product, onBack }) => {
                 <p className="text-gray-600 leading-relaxed text-lg">
                   {product.description}
                   <br /><br />
-                  Elevate your everyday experience with the {product.name}. Designed for the modern user, 
-                  this {product.category.toLowerCase()} combines cutting-edge technology with intuitive controls. 
-                  Whether you're at home or on the go, our premium build ensures reliability and performance 
+                  Elevate your everyday experience with the {product.name}. Designed for the modern user,
+                  this {product.category.toLowerCase()} combines cutting-edge technology with intuitive controls.
+                  Whether you're at home or on the go, our premium build ensures reliability and performance
                   that lasts.
                 </p>
                 <ul className="mt-8 space-y-3">

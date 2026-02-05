@@ -8,7 +8,7 @@ interface CartProps {
 }
 
 const Cart: React.FC<CartProps> = ({ onNavigate }) => {
-  const { cart, cartTotal, updateCartQuantity, removeFromCart } = useStore();
+  const { cart, cartTotal, user, updateCartQuantity, removeFromCart } = useStore();
 
   if (cart.length === 0) {
     return (
@@ -18,7 +18,7 @@ const Cart: React.FC<CartProps> = ({ onNavigate }) => {
         </div>
         <h2 className="text-3xl font-bold text-gray-900 mb-2">Your cart is empty</h2>
         <p className="text-gray-500 mb-8 max-w-md">Looks like you haven't added anything to your cart yet. Explore our products and find something you love!</p>
-        <button 
+        <button
           onClick={() => onNavigate('products')}
           className="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg"
         >
@@ -43,24 +43,24 @@ const Cart: React.FC<CartProps> = ({ onNavigate }) => {
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest">{item.category}</p>
                 <h3 className="text-lg font-bold text-gray-900 truncate mt-1">{item.name}</h3>
-                <p className="text-xl font-bold text-indigo-600 mt-2">${item.price.toFixed(2)}</p>
+                <p className="text-xl font-bold text-indigo-600 mt-2">₹{item.price.toFixed(2)}</p>
               </div>
               <div className="flex items-center space-x-4 bg-gray-100 p-1.5 rounded-xl">
-                <button 
+                <button
                   onClick={() => updateCartQuantity(item.id, item.quantity - 1)}
                   className="p-1 hover:bg-white rounded-lg transition-colors"
                 >
                   <Minus size={16} />
                 </button>
                 <span className="font-bold text-gray-900 w-6 text-center">{item.quantity}</span>
-                <button 
+                <button
                   onClick={() => updateCartQuantity(item.id, item.quantity + 1)}
                   className="p-1 hover:bg-white rounded-lg transition-colors"
                 >
                   <Plus size={16} />
                 </button>
               </div>
-              <button 
+              <button
                 onClick={() => removeFromCart(item.id)}
                 className="text-gray-400 hover:text-red-500 transition-colors p-2"
               >
@@ -74,11 +74,11 @@ const Cart: React.FC<CartProps> = ({ onNavigate }) => {
         <div className="lg:col-span-1">
           <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm space-y-6 sticky top-24">
             <h2 className="text-2xl font-bold text-gray-900 border-b border-gray-100 pb-4">Order Summary</h2>
-            
+
             <div className="space-y-4">
               <div className="flex justify-between text-gray-500">
                 <span>Subtotal</span>
-                <span className="text-gray-900 font-medium">${cartTotal.toFixed(2)}</span>
+                <span className="text-gray-900 font-medium">₹{cartTotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-gray-500">
                 <span>Shipping</span>
@@ -86,19 +86,19 @@ const Cart: React.FC<CartProps> = ({ onNavigate }) => {
               </div>
               <div className="flex justify-between text-gray-500">
                 <span>Taxes (calculated)</span>
-                <span className="text-gray-900 font-medium">$0.00</span>
+                <span className="text-gray-900 font-medium">₹0.00</span>
               </div>
               <div className="border-t border-gray-100 pt-4 flex justify-between">
                 <span className="text-xl font-bold text-gray-900">Total</span>
-                <span className="text-2xl font-bold text-indigo-600">${cartTotal.toFixed(2)}</span>
+                <span className="text-2xl font-bold text-indigo-600">₹{cartTotal.toFixed(2)}</span>
               </div>
             </div>
 
-            <button 
-              onClick={() => onNavigate('checkout')}
+            <button
+              onClick={() => onNavigate(user ? 'checkout' : 'auth')}
               className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-xl font-bold text-lg flex items-center justify-center transition-all shadow-lg active:scale-95"
             >
-              Checkout <ArrowRight size={20} className="ml-2" />
+              {user ? 'Checkout' : 'Login to Checkout'} <ArrowRight size={20} className="ml-2" />
             </button>
 
             <div className="space-y-3 pt-6">

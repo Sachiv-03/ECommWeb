@@ -15,8 +15,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onDetail }) => {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition-all duration-300">
       <div className="relative aspect-square overflow-hidden cursor-pointer" onClick={() => onDetail(product)}>
-        <img 
-          src={product.image} 
+        <img
+          src={product.image}
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
@@ -26,7 +26,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onDetail }) => {
           </span>
         )}
       </div>
-      
+
       <div className="p-4">
         <div className="flex justify-between items-start mb-1">
           <p className="text-xs text-indigo-600 font-semibold uppercase tracking-wider">{product.category}</p>
@@ -35,22 +35,22 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onDetail }) => {
             <span className="text-xs font-medium">{product.rating}</span>
           </div>
         </div>
-        
-        <h3 
+
+        <h3
           className="font-semibold text-gray-800 line-clamp-2 min-h-[3rem] cursor-pointer hover:text-indigo-600 transition-colors"
           onClick={() => onDetail(product)}
         >
           {product.name}
         </h3>
-        
+
         <div className="mt-4 flex items-center justify-between">
           <div>
-            <span className="text-lg font-bold text-gray-900">${product.price.toFixed(2)}</span>
+            <span className="text-lg font-bold text-gray-900">₹{product.price.toFixed(2)}</span>
             {product.oldPrice && (
-              <span className="ml-2 text-sm text-gray-400 line-through">${product.oldPrice.toFixed(2)}</span>
+              <span className="ml-2 text-sm text-gray-400 line-through">₹{product.oldPrice.toFixed(2)}</span>
             )}
           </div>
-          <button 
+          <button
             onClick={(e) => {
               e.stopPropagation();
               addToCart(product);
